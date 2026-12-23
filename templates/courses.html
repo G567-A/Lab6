@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Список дисциплін</h1>
+<table>
+    <tr><th>ID</th><th>Назва дисципліни</th><th>Семестр</th><th>Рейтинг</th></tr>
+    {% for c in courses %}
+    <tr>
+        <td>{{ c['id'] }}</td>
+        <td>{{ c['title'] }}</td>
+        <td>{{ c['semester'] }}</td>
+        <td><a href="{{ url_for('course_rating', course_id=c['id']) }}">Переглянути рейтинг</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">Дисциплін не знайдено.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Підтвердження видалення</h1>
+<p>Видалити оцінку №{{ grade['id'] }} ({{ grade['value'] }} балів) для студента <b>{{ grade['student_name'] }}</b> з дисципліни <b>{{ grade['course_title'] }}</b>?</p>
+<form method="post">
+    <button type="submit">Підтвердити видалення</button>
+</form>
+<p><a href="{{ url_for('student_grades', student_id=grade['id_student']) }}">Скасувати</a></p>
+{% endblock %}

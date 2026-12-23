@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Рейтинг: {{ course['title'] }} (семестр {{ course['semester'] }})</h1>
+<table>
+    <tr><th>Місце</th><th>Студент</th><th>Бал</th><th>Дії</th></tr>
+    {% for r in rating %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td><a href="{{ url_for('student_grades', student_id=r['student_id']) }}">{{ r['student_name'] }}</a></td>
+        <td>{{ r['value'] }}</td>
+        <td>
+            <a href="{{ url_for('grade_edit', grade_id=r['id']) }}">Редагувати</a> |
+            <a href="{{ url_for('grade_delete', grade_id=r['id']) }}">Видалити</a>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">Оцінок за цією дисципліною немає.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>Лабораторна робота №6 — Flask + SQLite</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; max-width: 1000px; }
+        nav a { margin-right: 12px; text-decoration: none; color: #0b57d0; }
+        nav { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ccc; }
+        table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #f3f3f3; }
+        .error { color: #b00020; font-weight: bold; }
+        form label { display: block; margin-top: 10px; }
+        form input, form select { padding: 6px; width: 320px; }
+        button { margin-top: 14px; padding: 8px 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('grades_list') }}">Усі оцінки</a>
+        <a href="{{ url_for('students_list') }}">Студенти</a>
+        <a href="{{ url_for('courses_list') }}">Дисципліни</a>
+        <a href="{{ url_for('stats_averages') }}">Середній бал</a>
+        <a href="{{ url_for('stats_ects_courses') }}">ECTS (дисципліни)</a>
+        <a href="{{ url_for('stats_ects_students') }}">ECTS (студенти)</a>
+        <a href="{{ url_for('grade_create') }}"><b>+ Додати оцінку</b></a>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

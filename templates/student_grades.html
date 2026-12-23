@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Оцінки студента: {{ student['name'] }}</h1>
+<table>
+    <tr><th>ID</th><th>Дисципліна</th><th>Семестр</th><th>Бал</th><th>Дії</th></tr>
+    {% for g in grades %}
+    <tr>
+        <td>{{ g['id'] }}</td>
+        <td>{{ g['course_title'] }}</td>
+        <td>{{ g['semester'] }}</td>
+        <td>{{ g['value'] }}</td>
+        <td>
+            <a href="{{ url_for('grade_edit', grade_id=g['id']) }}">Редагувати</a> |
+            <a href="{{ url_for('grade_delete', grade_id=g['id']) }}">Видалити</a>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">У цього студента поки немає оцінок.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

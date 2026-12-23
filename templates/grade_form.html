@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post">
+    <label for="id_student">Студент</label>
+    <select id="id_student" name="id_student" required>
+        {% for s in students %}
+        <option value="{{ s['id'] }}" {% if values.get('id_student', '')|string == s['id']|string %}selected{% endif %}>
+            {{ s['name'] }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label for="id_course">Дисципліна (семестр)</label>
+    <select id="id_course" name="id_course" required>
+        {% for c in courses %}
+        <option value="{{ c['id'] }}" {% if values.get('id_course', '')|string == c['id']|string %}selected{% endif %}>
+            {{ c['title'] }} ({{ c['semester'] }} сем.)
+        </option>
+        {% endfor %}
+    </select>
+
+    <label for="value">Оцінка (0–100)</label>
+    <input id="value" name="value" type="number" min="0" max="100" step="1" value="{{ values.get('value', '') }}" required>
+
+    <br>
+    <button type="submit">Зберегти</button>
+</form>
+{% endblock %}

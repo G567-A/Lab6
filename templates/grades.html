@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Усі оцінки студентів</h1>
+<table>
+    <tr>
+        <th>ID</th><th>Студент</th><th>Дисципліна</th><th>Семестр</th><th>Бал</th><th>Дії</th>
+    </tr>
+    {% for g in grades %}
+    <tr>
+        <td>{{ g['id'] }}</td>
+        <td><a href="{{ url_for('student_grades', student_id=g['student_id']) }}">{{ g['student_name'] }}</a></td>
+        <td><a href="{{ url_for('course_rating', course_id=g['course_id']) }}">{{ g['course_title'] }}</a></td>
+        <td>{{ g['semester'] }}</td>
+        <td>{{ g['value'] }}</td>
+        <td>
+            <a href="{{ url_for('grade_edit', grade_id=g['id']) }}">Редагувати</a> |
+            <a href="{{ url_for('grade_delete', grade_id=g['id']) }}">Видалити</a>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">Оцінок не знайдено.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Середній бал по дисциплінах</h1>
+<table>
+    <tr><th>Дисципліна</th><th>Семестр</th><th>Кількість оцінок</th><th>Середній бал</th></tr>
+    {% for a in averages %}
+    <tr>
+        <td>{{ a['title'] }}</td>
+        <td>{{ a['semester'] }}</td>
+        <td>{{ a['grade_count'] }}</td>
+        <td>{{ a['average_score'] if a['average_score'] is not none else 'Оцінок немає' }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

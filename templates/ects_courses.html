@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Розподіл оцінок ECTS по дисциплінах</h1>
+<table>
+    <tr><th>Дисципліна</th><th>Семестр</th><th>ECTS</th><th>Кількість</th></tr>
+    {% for r in rows %}
+    <tr>
+        <td>{{ r['title'] }}</td>
+        <td>{{ r['semester'] }}</td>
+        <td>{{ r['ects'] }}</td>
+        <td>{{ r['grade_count'] }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">Оцінок немає.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
